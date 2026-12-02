@@ -32,9 +32,7 @@ Airtel Report Automation is a Python-based browser automation project designed t
 | 🔄 **Automatic Retry** | Retries unsuccessful report-generation attempts |
 | ⏳ **Execution Timeout** | Stops an attempt if it runs longer than the configured limit |
 | 🧹 **Report Cleanup** | Removes future-hour report files before generating a report |
-| 📝 **Execution Logs** | Saves scheduler execution logs in the `logs` directory |
-| 🔐 **License Protection** | Validates the machine-bound license locally and online |
-| 🌐 **Dynamic Startup Message** | Displays an optional administrator-controlled message from GitHub |
+<!-- | 🔐 **License Protection** | Validates the machine-bound license locally and online | -->
 
 ---
 
@@ -48,12 +46,11 @@ Airtel-Report/
 ├── airtel.py                ← Current hour report generator
 ├── airtel_manual.py         ← Previous-hour/custom range report generator
 ├── main.py                  ← Hourly scheduler
-├── license_check.py         ← License validation and startup message
+├── license_check.py         ← License validation
 │
 ├── credentials.txt          ← Airtel portal credentials (create manually)
 ├── license.key              ← Machine-specific license (obtain from admin)
 │
-├── logs/                    ← Automatically created scheduler logs
 ├── venv/                    ← Python virtual environment (created during setup)
 │
 └── README.md
@@ -251,29 +248,18 @@ Replace the example values with your actual login credentials.
 **Security notice:**
 
 - Never share your credentials file publicly.
-- Never commit `credentials.txt` to GitHub.
 - Do not send passwords through unsecured channels.
 
 ---
 
 ## 🔑 Step 9: Configure the License
 
-This project uses a machine-bound license system.
 
 A valid `license.key` must be placed in the project root directory.
 
-The license system checks:
-
-1. Whether the license file exists.
-2. Whether its JSON format is valid.
-3. Whether its RSA signature is valid.
-4. Whether the machine GUID matches the licensed machine.
-5. Whether the local license status is active.
-6. Whether the authorization key is registered and active in the online GitHub license repository.
 
 A valid license must be obtained from the administrator.
 
-**Important:** Each license is bound to a specific machine. Copying another machine's license will not authorize the new machine.
 
 ---
 
@@ -338,13 +324,11 @@ python main.py
 
 The scheduler:
 
-- Performs the license verification.
+
 - Starts the reporting process immediately when launched, unless inside the quiet window.
 - Schedules subsequent runs at minute `20` of each hour.
-- Retries failed attempts every 30 seconds.
+- Retries failed attempts every 2 minute.
 - Terminates an attempt if it exceeds 30 minutes.
-- Cleans up leftover Edge processes associated with the AirtelReport browser profile.
-- Writes execution output to the daily log file.
 
 **Quiet window:** The scheduler exits completely between `06:40` and `07:00`. It must be started again after that window if you want it to resume.
 
@@ -356,9 +340,6 @@ The scheduler:
 
 ```text
              Start main.py
-                   |
-                   v
-             Verify License
                    |
                    v
          Check Quiet Time Window
@@ -376,7 +357,7 @@ The scheduler:
              |             |
              v             v
         Wait until     Retry after
-        next :20       30 seconds
+        next :20       2 minute
              |             |
              |<------------|
              |
@@ -388,7 +369,7 @@ The first report attempt starts immediately when `main.py` is launched. Later sc
 
 ---
 
-## 📁 Reports and Logs
+## 📁 Reports 
 
 ### Report files
 
