@@ -46,10 +46,10 @@ Airtel-Report/
 ├── airtel.py                ← Current hour report generator
 ├── airtel_manual.py         ← Previous-hour/custom range report generator
 ├── main.py                  ← Hourly scheduler
-├── license_check.py         ← License validation
+├── license_check.py         ← License 
 │
 ├── credentials.txt          ← Airtel portal credentials (create manually)
-├── license.key              ← Machine-specific license (obtain from admin)
+├── license.key              ←  License
 │
 ├── venv/                    ← Python virtual environment (created during setup)
 │
