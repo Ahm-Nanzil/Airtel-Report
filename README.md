@@ -49,7 +49,7 @@ Airtel-Report/
 ├── license_check.py         ← License 
 │
 ├── credentials.txt          ← Airtel portal credentials (create manually)
-├── license.key              ←  License
+├── license.key              ← License
 │
 ├── venv/                    ← Python virtual environment (created during setup)
 │
